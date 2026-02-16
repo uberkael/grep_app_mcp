@@ -1,11 +1,16 @@
 import fs from 'fs/promises';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import crypto from 'crypto';
 import { logger } from './logger.js';
 
 export const CACHE_TTL = 24 * 60 * 60 * 1000; // 24 hours in milliseconds
 export const MAX_CACHE_SIZE = 5 * 1024 * 1024 * 1024; // 5GB in bytes
-export const CACHE_DIR = path.join(process.cwd(), 'cache');
+
+// Resolve cache to the project root directory
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const projectRoot = path.resolve(__dirname, '..', '..');
+export const CACHE_DIR = path.join(projectRoot, 'cache');
 
 export interface CacheEntry<T> {
     data: T;

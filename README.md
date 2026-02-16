@@ -16,8 +16,8 @@ A Model Context Protocol (MCP) server that provides powerful code search capabil
 
 ### Prerequisites
 
-- Node.js 18+ 
-- npm or yarn
+- Node.js 18+
+- npm, bun, or yarn
 - Claude Code CLI
 
 ### Quick Start
@@ -38,20 +38,40 @@ A Model Context Protocol (MCP) server that provides powerful code search capabil
    npm run build
    ```
 
-4. **Test the server**
+4. **Install globally (optional)**
+   ```bash
+   npm link   # or: bun link
+   ```
+   This makes the `grep-app-mcp` command available globally.
+
+5. **Test the server**
    ```bash
    # HTTP mode (recommended for development)
    ./run.sh http dev
-   
+
    # or STDIO mode
    ./run.sh stdio dev
    ```
 
 ## 🔧 Adding to Claude Code
 
-### Method 1: Using MCP Configuration
+### Method 1: Global CLI (recommended)
 
-Add this server to your Claude Code MCP configuration:
+After running `npm link` or `bun link`, add to your MCP configuration:
+
+```json
+{
+  "mcpServers": {
+    "grep_app": {
+      "command": "grep-app-mcp"
+    }
+  }
+}
+```
+
+### Method 2: Using MCP Configuration with absolute path
+
+If you prefer not to install globally:
 
 ```json
 {

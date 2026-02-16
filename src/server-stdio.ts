@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { FastMCP } from "fastmcp";
 import { logger } from './core/logger.js';
 import { ConnectEvent, DisconnectEvent } from './core/types.js';

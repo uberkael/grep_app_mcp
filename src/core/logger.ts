@@ -1,5 +1,6 @@
 import * as fs from 'fs';
 import * as path from 'path';
+import { fileURLToPath } from 'url';
 import * as winston from 'winston';
 import 'winston-daily-rotate-file';
 import { TransformableInfo } from 'logform';
@@ -15,8 +16,10 @@ export interface LoggerMeta {
 
 // Use Winston's TransformableInfo type from logform
 
-// Ensure logs directory exists
-const logsDir = path.join(process.cwd(), 'logs');
+// Resolve logs to the project root directory
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const projectRoot = path.resolve(__dirname, '..', '..');
+const logsDir = path.join(projectRoot, 'logs');
 if (!fs.existsSync(logsDir)) {
     fs.mkdirSync(logsDir, { recursive: true });
 }
